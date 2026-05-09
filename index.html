@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tung Tung - Hurricane Helene Impact Map</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">Interactive Disaster Mapping</span>
+        <h1>Hurricane Helene Impact Map</h1>
+        <p>Interactive visualization of Hurricane Helene's impact on western North Carolina, showing storm path, rainfall totals, power outages, and affected areas.</p>
+      </div>
+      <div class="hero-meta">
+        <div><strong>Last Updated:</strong> Sept 27, 2024</div>
+        <div><strong>Storm Category:</strong> Hurricane 1</div>
+        <div><strong>Data Sources:</strong> NOAA, NWS, Duke Energy</div>
+      </div>
+    </header>
+
+    <main class="layout-grid">
+      <section class="panel stats-panel">
+        <h2>Impact Statistics</h2>
+        <div class="stats-grid">
+          <article>
+            <span class="stat-label">Max Wind Speed</span>
+            <strong>85 mph</strong>
+          </article>
+          <article>
+            <span class="stat-label">Total Rainfall</span>
+            <strong>14.2 inches</strong>
+          </article>
+          <article>
+            <span class="stat-label">Power Outages</span>
+            <strong>45,000+</strong>
+          </article>
+          <article>
+            <span class="stat-label">Affected Counties</span>
+            <strong>23</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel zone-panel">
+        <h2>Western NC Zones</h2>
+        <div class="zones-grid">
+          <article>
+            <span class="zone-label">Asheville Zone</span>
+            <strong>11" rain • 9k outages</strong>
+          </article>
+          <article>
+            <span class="zone-label">Boone Zone</span>
+            <strong>7" rain • 4 shelters</strong>
+          </article>
+          <article>
+            <span class="zone-label">Hendersonville Zone</span>
+            <strong>8k outages • 2 flood alerts</strong>
+          </article>
+          <article>
+            <span class="zone-label">Sylva Zone</span>
+            <strong>12 evacuation zones • 5 shelters</strong>
+          </article>
+          <article>
+            <span class="zone-label">Morganton Zone</span>
+            <strong>6" rain • 3 water rescue calls</strong>
+          </article>
+          <article>
+            <span class="zone-label">Waynesville Zone</span>
+            <strong>9" rain • 7 road closures</strong>
+          </article>
+          <article>
+            <span class="zone-label">Bryson City Zone</span>
+            <strong>10" rain • 5 shelters</strong>
+          </article>
+          <article>
+            <span class="zone-label">Robbinsville Zone</span>
+            <strong>8.5" rain • 3 mudslide alerts</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel map-panel">
+        <div class="map-header">
+          <h2>Map Layers</h2>
+          <div class="layer-icons">🌪️ Storm Path  🌧️ Rainfall  ⚡ Power Outages  🌊 Flood Zones  📍 Impact Zones</div>
+        </div>
+        <div id="map"></div>
+        <div class="map-controls">
+          <button data-layer="storm" class="active">Storm Path</button>
+          <button data-layer="wind">Wind Fields</button>
+          <button data-layer="rain">Rainfall</button>
+          <button data-layer="outages">Power Outages</button>
+          <button data-layer="flood">Flood Zones</button>
+          <button data-layer="zones">Impact Zones</button>
+        </div>
+      </section>
+
+      <section class="panel legend-panel">
+        <h2>Legend</h2>
+        <ul class="legend-list">
+          <li><span class="legend-swatch storm"></span>Storm Path</li>
+          <li><span class="legend-swatch rain"></span>Heavy Rain (&gt;6")</li>
+          <li><span class="legend-swatch outages"></span>Power Outages</li>
+          <li><span class="legend-swatch flood"></span>Flood Zones</li>
+          <li><span class="legend-swatch zone"></span>Impact Zones</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
